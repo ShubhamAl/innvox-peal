@@ -1,41 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #050b12;
-  --card: #0b1622;
-  --accent: #08B7C9;
-  --border: rgba(255,255,255,0.08);
+  /* Define the fonts globally */
+  --font-inter: 'Inter', sans-serif;
+  --font-playfair: 'Playfair Display', serif;
+  --brand-teal: #5FAB9B;
 }
 
-html, body {
-  background-color: var(--bg);
-  color: white;
+body {
+  font-family: var(--font-inter);
+  background-color: white;
+  color: #0f172a;
+  overflow-x: hidden;
 }
 
-.glass {
-  background: rgba(255,255,255,0.04);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--border);
+/* Boutique Serif Utility - This makes your "Meets Wellness" text look high-end */
+.font-serif {
+  font-family: var(--font-playfair);
+  font-weight: 700;
 }
 
-.glow {
-  box-shadow: 0 0 0 transparent;
-  transition: box-shadow 0.3s ease;
+/* High-end custom text selection */
+::selection {
+  background-color: rgba(95, 171, 155, 0.2);
+  color: #5FAB9B;
 }
 
-.glow:hover {
-  box-shadow: 0 0 25px rgba(8,183,201,0.25);
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
 }
-/* Optional: Bring back cursor for mobile/tablets where touch is used */
-@keyframes grid-drift {
-  0% {
-    transform: translateY(0) translateX(0);
-  }
-  100% {
-    transform: translateY(54px) translateX(27px); /* Matches your backgroundSize */
-  }
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
 }
-
-.animate-grid-drift {
-  animation: grid-drift 15s linear infinite;
+::-webkit-scrollbar-thumb {
+  background: #5FAB9B;
+  border-radius: 10px;
 }

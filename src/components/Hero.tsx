@@ -1,142 +1,104 @@
 "use client";
 
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { ArrowRight, Globe } from "lucide-react";
-import { useRef, useEffect, useState } from "react";
+import React from 'react';
+import Link from 'next/link';
+import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 
-export default function Hero() {
-  const containerRef = useRef(null);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      // Very subtle movement for a professional feel
-      setMousePosition({
-        x: (e.clientX / window.innerWidth - 0.5) * 15, 
-        y: (e.clientY / window.innerHeight - 0.5) * 15,
-      });
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
-  const smoothX = useSpring(mousePosition.x, { damping: 30, stiffness: 120 });
-  const smoothY = useSpring(mousePosition.y, { damping: 30, stiffness: 120 });
-
-  const { scrollY } = useScroll();
-  const scale = useTransform(scrollY, [0, 500], [1, 1.1]);
+const Hero = () => {
+  // Updated Branding: #1EADBD
+  const themeColor = "text-[#1EADBD]";
+  const btnColor = "bg-[#1EADBD]";
+  const shadowColor = "shadow-[#1EADBD]/20";
+  const glowColor = "bg-[#1EADBD]/5";
 
   return (
-    <section 
-      ref={containerRef} 
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#050505] pt-20"
-    >
-      {/* ================= ARCHITECTURAL BACKGROUND ================= */}
-      <div className="absolute inset-0 z-0">
-        {/* The Precision Grid - Static but zooms on scroll */}
-        <motion.div 
-          style={{ scale }}
-          className="absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage: `linear-gradient(to right, #333 1px, transparent 1px), linear-gradient(to bottom, #333 1px, transparent 1px)`,
-            backgroundSize: '80px 80px',
-          }}
-        />
+    /* Increased pt-32 to provide more breathing room below the fixed Navbar */
+    <section className="relative min-h-[90vh] flex items-center bg-[#F9FBFB] overflow-hidden pt-32 pb-20">
+      
+      {/* Soft background glow - Updated to new brand color */}
+      <div className={`absolute top-0 right-0 w-1/3 h-full ${glowColor} rounded-l-[100px] pointer-events-none hidden lg:block`} />
 
-        {/* Vertical Structural Beams - Continuous Slow Drift */}
-        <div className="absolute inset-0 flex justify-around px-20 opacity-[0.03]">
-          {[1, 2, 3, 4].map((i) => (
-            <motion.div 
-              key={i}
-              animate={{ y: [-20, 20] }}
-              transition={{ duration: 8, repeat: Infinity, repeatType: "mirror", ease: "easeInOut", delay: i }}
-              className="w-px h-full bg-gradient-to-b from-transparent via-white to-transparent"
-            />
-          ))}
-        </div>
-
-        {/* Professional "Key Light" - Follows Mouse Slightly */}
-        <motion.div 
-          style={{ x: smoothX, y: smoothY }}
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_0%,transparent_70%)] pointer-events-none" 
-        />
-      </div>
-
-      {/* ================= PROFESSIONAL CONTENT ================= */}
-      <div className="container relative z-10 mx-auto px-6">
-        <div className="flex flex-col items-center text-center">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full z-10">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
           
-          {/* Industry Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-8 flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 backdrop-blur-sm"
+          <motion.div 
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
           >
-            <Globe size={14} className="text-zinc-500" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-400">
-              Global Software Engineering
-            </span>
+            <motion.span 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              className={`inline-block text-xs font-bold uppercase tracking-[0.2em] ${themeColor} mb-4`}
+            >
+              Expert Dermatological Care
+            </motion.span>
+            
+            <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 leading-[1.1] mb-6">
+              Your Journey to <br />
+              <span className={themeColor}>Radiant Skin</span> & <br />
+              Lustrous Hair
+            </h1>
+            
+            <p className="text-lg text-slate-600 mb-10 max-w-lg leading-relaxed">
+              Expert dermatological care combining advanced medical treatments with personalized wellness approaches.
+            </p>
+
+            <div className="flex flex-wrap gap-4">
+              <Link href="/contact">
+                <motion.button 
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className={`${btnColor} text-white px-10 py-4 rounded-full font-bold shadow-xl ${shadowColor} flex items-center gap-2 transition-all`}
+                >
+                  Book Appointment
+                  <ArrowRight size={18} />
+                </motion.button>
+              </Link>
+              
+              <Link href="/services">
+                <button className="bg-white text-slate-900 border border-slate-200 px-10 py-4 rounded-full font-bold hover:bg-slate-50 hover:border-[#1EADBD]/30 transition-all">
+                  View Services
+                </button>
+              </Link>
+            </div>
           </motion.div>
 
-          {/* Sharp Typography */}
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-4xl text-5xl md:text-8xl font-black tracking-tight leading-none text-white uppercase"
-          >
-            Engineering <br /> 
-            <span className="text-zinc-500">Excellence.</span>
-          </motion.h1>
-
-          {/* Clean Subtext */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="mt-10 max-w-2xl text-base md:text-lg text-zinc-400 leading-relaxed font-medium"
-          >
-            Providing high-performance digital solutions for enterprise scale. 
-            We specialize in architectural integrity and future-proof deployment.
-          </motion.p>
-
-          {/* Structured Actions */}
+          {/* Clinical Image Section */}
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            className="mt-12 flex flex-col sm:flex-row items-center gap-4"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1 }}
+            className="relative h-[500px] lg:h-[600px] w-full"
           >
-            <button className="flex items-center gap-3 rounded-lg bg-white px-10 py-4 text-xs font-black uppercase tracking-widest text-black transition-all hover:bg-zinc-200 active:scale-95">
-              Get an Audit
-              <ArrowRight size={16} />
-            </button>
+            <div className="relative h-full w-full rounded-[60px] overflow-hidden shadow-2xl">
+              <img 
+                src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=2070&auto=format&fit=crop" 
+                alt="Modern Dermatology Clinic"
+                className="object-cover w-full h-full"
+              />
+            </div>
 
-            <button className="rounded-lg border border-white/10 bg-transparent px-10 py-4 text-xs font-black uppercase tracking-widest text-white transition-all hover:bg-white/5">
-              Our Methodology
-            </button>
-          </motion.div>
-
-          {/* Minimalist Data Points */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.4 }}
-            transition={{ delay: 1 }}
-            className="mt-24 flex gap-12 border-t border-white/5 pt-10"
-          >
-            {[
-              { label: "Active Clients", val: "200+" },
-              { label: "Uptime Rate", val: "99.9%" },
-              { label: "Code Quality", val: "A+" }
-            ].map((stat, i) => (
-              <div key={i} className="text-left">
-                <p className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold">{stat.label}</p>
-                <p className="text-xl font-bold text-white">{stat.val}</p>
-              </div>
-            ))}
+            {/* Floating info box - Updated accent */}
+            <motion.div 
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.8 }}
+              className="absolute -bottom-6 -left-6 bg-white p-6 rounded-3xl shadow-2xl max-w-[260px] border border-slate-50"
+            >
+              <div className={`w-8 h-1 ${btnColor} mb-3 rounded-full`} />
+              <p className="text-sm font-bold text-slate-900 mb-2">Personalized Approach</p>
+              <p className="text-xs text-slate-500 italic leading-relaxed">
+                "Healthy skin and hair are reflections of overall well-being."
+              </p>
+            </motion.div>
           </motion.div>
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default Hero;

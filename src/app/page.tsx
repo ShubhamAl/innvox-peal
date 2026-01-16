@@ -1,19 +1,22 @@
-import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import Projects from "@/components/Projects";
-import TechStack from "@/components/TechStack";
-import Contact from "@/components/Contact"; // Import the new component
-import CTA from "@/components/CTA";
+import React from 'react';
+import Navbar from '@/components/Navbar';
+import Hero from '@/components/Hero';
+import WelcomeSection from '@/components/WelcomeSection';
+import Specializations from '@/components/Specializations';
+import Transformation from '@/components/Transformation';
+import TrustAction from '@/components/TrustAction';
+import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
-    <main className="relative flex flex-col overflow-hidden bg-[#030303]">
+    <main>
+      <Navbar />
       <Hero />
-      <Services />
-      <Projects />
-      <TechStack />
-      <Contact /> 
-      <CTA />
+      <WelcomeSection />
+      <Specializations />
+      <Transformation />
+      <TrustAction />
+      <Footer />
     </main>
   );
 }

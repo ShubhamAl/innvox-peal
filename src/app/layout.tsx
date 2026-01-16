@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import Cursor from "@/components/Cursor";
 
 export const metadata: Metadata = {
-  title: "Innovox Software Solutions",
-  description: "Building modern, scalable, future-ready digital products."
+  title: "Dermaveda | Expert Skin & Hair Care",
+  description: "Advanced dermatological treatments and trichology in Dombivli.",
 };
 
 export default function RootLayout({
@@ -15,15 +12,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      {/* The 'cursor-none' class hides the default system cursor 
-          so your custom Framer Motion cursor takes center stage.
-      */}
-      <body className="bg-[#030303] cursor-none antialiased">
-        <Cursor />
-        <Navbar />
+    <html lang="en" className="scroll-smooth">
+      <head>
+        {/* Manual Google Font Loading to bypass Turbopack error */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+      </head>
+      <body className="antialiased text-slate-900 font-sans">
         {children}
-        <Footer />
       </body>
     </html>
   );

@@ -1,133 +1,150 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronRight } from "lucide-react";
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+import { Menu, X, Phone } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
-const navItems = [
-  { label: "Services", href: "#services" },
-  { label: "Our Work", href: "#projects" },
-  { label: "Process", href: "#process" },
-  { label: "Tech", href: "#tech" },
-];
-
-export default function Navbar() {
+const Navbar = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Updated Branding Color: #1EADBD
+  const themeTextColor = "text-[#1EADBD]";
+  const themeBgColor = "bg-[#1EADBD]";
+  const themeBorderColor = "border-[#1EADBD]";
+  const themeShadowColor = "shadow-[#1EADBD]/20";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const navLinks = [
+    { name: 'Home', href: '/' },
+    { name: 'About Us', href: '/about' },
+    { name: 'Skin Care', href: '/services/skin' },
+    { name: 'Hair Care', href: '/services/hair' },
+    { name: 'Gallery', href: '/gallery' },
+    { name: 'Contact Us', href: '/contact' },
+  ];
+
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
-        scrolled ? "py-4" : "py-8"
+    <nav 
+      className={`fixed w-full z-[100] transition-all duration-300 ${
+        scrolled ? 'bg-white/90 backdrop-blur-md shadow-sm py-2' : 'bg-white py-4'
       }`}
     >
-      <div className="container mx-auto px-6">
-        <motion.nav
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className={`relative flex items-center justify-between transition-all duration-500 rounded-2xl ${
-            scrolled 
-              ? "bg-[#0A0A0A]/80 backdrop-blur-xl border border-white/5 px-6 py-3 shadow-2xl" 
-              : "bg-transparent px-2 py-2 border-transparent"
-          }`}
-        >
-          {/* Logo Section - Professional & Clean */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative h-10 w-10 overflow-hidden rounded-lg bg-white">
-              <div className="absolute inset-0 bg-gradient-to-tr from-zinc-400 to-white" />
-              <div className="absolute inset-0 flex items-center justify-center text-black font-black text-xl tracking-tighter">
-                I
-              </div>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-lg font-bold tracking-tight text-white leading-none uppercase">
-                Innovox
-              </span>
-              <span className="text-[10px] font-bold tracking-[0.3em] text-zinc-500 leading-none mt-1 uppercase">
-                Solutions
-              </span>
-            </div>
-          </Link>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-20">
+          
+          {/* Logo Section */}
+          <div className="shrink-0 flex items-center cursor-pointer">
+            <Link href="/">
+              <Image 
+                src="/logo.png" 
+                alt="Dermaveda Logo"
+                width={200} 
+                height={60}
+                className="h-14 w-auto object-contain"
+                priority
+              />
+            </Link>
+          </div>
 
-          {/* Center: Desktop Navigation Links */}
-          <div className="hidden md:flex items-center gap-2">
-            {navItems.map((item) => (
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex space-x-8 items-center">
+            {navLinks.map((link) => (
               <Link
-                key={item.label}
-                href={item.href}
-                className="relative px-4 py-2 text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white transition-colors group"
+                key={link.name}
+                href={link.href}
+                className={`text-[15px] font-medium tracking-wide transition-all duration-200 ${
+                  pathname === link.href 
+                    ? `${themeTextColor} font-bold` 
+                    : 'text-slate-600 hover:text-[#1EADBD]'
+                }`}
               >
-                {item.label}
-                <span className="absolute bottom-0 left-4 right-4 h-px bg-white scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300" />
+                {link.name}
               </Link>
             ))}
           </div>
 
-          {/* Right: CTA Button - High Contrast Professional */}
-          <div className="hidden md:flex items-center gap-4">
-            <Link
-              href="#contact"
-              className="group relative flex items-center gap-2 overflow-hidden rounded-lg bg-white px-6 py-2.5 text-[11px] font-black uppercase tracking-widest text-black transition-all hover:bg-zinc-200 active:scale-95"
-            >
-              Contact Us
-              <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+          {/* Right Section */}
+          <div className="hidden lg:flex items-center gap-6">
+            <div className="text-right leading-tight hidden xl:block border-r border-slate-200 pr-6">
+              <p className={`text-[10px] font-bold uppercase tracking-wider ${themeTextColor}`}>Call Expert</p>
+              <p className="text-slate-900 font-bold text-base">+91 7400332377</p>
+            </div>
+            <Link href="/contact">
+              <motion.button 
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className={`${themeBgColor} text-white px-7 py-3 rounded-full text-sm font-bold tracking-wide shadow-lg ${themeShadowColor} transition-all uppercase`}
+              >
+                Appointment
+              </motion.button>
             </Link>
           </div>
 
-          {/* Mobile Toggle */}
-          <button
-            onClick={() => setOpen(!open)}
-            className="md:hidden flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 border border-white/10 text-white"
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </motion.nav>
+          {/* Mobile Menu Button */}
+          <div className="lg:hidden flex items-center">
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="text-slate-900 focus:outline-none p-2"
+            >
+              {isMobileMenuOpen ? <X size={30} /> : <Menu size={30} />}
+            </button>
+          </div>
+        </div>
       </div>
 
-      {/* Mobile Menu Overlay - Professional Fullscreen or Sidebar */}
+      {/* Mobile Menu Dropdown */}
       <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[-1] bg-black/95 backdrop-blur-2xl md:hidden"
+        {isMobileMenuOpen && (
+          <motion.div 
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="lg:hidden bg-white border-t border-slate-100 shadow-2xl overflow-hidden"
           >
-            <div className="flex flex-col items-center justify-center h-full gap-8">
-              {navItems.map((item, i) => (
-                <motion.div
-                  key={item.label}
-                  initial={{ y: 20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: i * 0.1 }}
+            <div className="px-6 py-10 space-y-6 flex flex-col">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={`text-2xl font-semibold ${pathname === link.href ? themeTextColor : 'text-slate-900'}`}
+                  onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="text-4xl font-bold tracking-tighter text-white hover:text-zinc-400"
-                  >
-                    {item.label}
-                  </Link>
-                </motion.div>
+                  {link.name}
+                </Link>
               ))}
-              <Link
-                href="#contact"
-                onClick={() => setOpen(false)}
-                className="mt-8 rounded-full border border-white px-8 py-3 text-sm font-bold uppercase tracking-widest text-white hover:bg-white hover:text-black transition-all"
-              >
-                Inquire Now
-              </Link>
+              
+              <div className="pt-6 border-t border-slate-100">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className={`p-3 rounded-full bg-[#1EADBD]/10 ${themeTextColor}`}>
+                    <Phone size={24} />
+                  </div>
+                  <div>
+                    <p className="text-xs text-slate-400 font-bold uppercase">Emergency Contact</p>
+                    <p className="text-xl font-bold text-slate-900">+91 7400332377</p>
+                  </div>
+                </div>
+                <Link href="/contact" className="w-full">
+                  <button className={`${themeBgColor} text-white w-full py-4 rounded-2xl font-bold shadow-lg text-lg`}>
+                    Book Appointment
+                  </button>
+                </Link>
+              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </nav>
   );
-}
+};
+
+export default Navbar;
